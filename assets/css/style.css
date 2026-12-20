@@ -1134,3 +1134,12 @@ body.lb-open { overflow: hidden; }
   .social-circle:hover .icon, .social-circle:focus-visible .icon { transform: none; }
 }
 .sc-icon { border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); }
+@media (max-width: 700px) {
+  .float-chip { width: 68px; height: 68px; font-size: .56rem; padding: 0 8px; }
+  .float-chip.chip-1 { top: 10%; left: 2%; }
+  .float-chip.chip-2 { top: 46%; right: 2%; }
+  .float-chip.chip-3 { bottom: 12%; left: 3%; }
+}
+@media (max-width: 420px) {
+  .float-chip { width: 62px; height: 62px; font-size: .52rem; }
+}
