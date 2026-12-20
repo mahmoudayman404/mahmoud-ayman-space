@@ -75,6 +75,7 @@
         ['Result', 'A working prototype: the model detects the plastic, the device reacts by switching on UV treatment, and the demo below shows it running.']
       ],
       video: 'assets/video/turtle-demo.mp4',
+      poster: 'assets/video/turtle-poster.jpg',
       tech: ['Python', 'YOLOv11', 'OpenCV', 'Computer Vision', 'Hardware']
     },
     {
@@ -153,7 +154,7 @@
       '<p class="pm-lead">' + esc(p.lead) + '</p>';
 
     if (p.kind === 'video' && p.video) {
-      html += '<div class="pm-media"><video controls autoplay playsinline preload="metadata" src="' + esc(p.video) + '"></video></div>';
+      html += '<div class="pm-media"><video controls autoplay muted playsinline preload="metadata" width="376" height="224" poster="' + esc(p.poster || '') + '" src="' + esc(p.video) + '"></video></div>';
     }
     if (p.image) {
       html += '<div class="pm-media"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || p.title) + '" loading="lazy"></div>';
@@ -203,4 +204,20 @@
       if (e.key === 'Escape' && modal.open) closeModal();
     });
   }
+  /* ---------- event photos lightbox ---------- */
+  (function () {
+    var lb = document.getElementById('event-lightbox');
+    var img = document.getElementById('event-lightbox-img');
+    var closeBtn = document.getElementById('event-lightbox-close');
+    if (!lb || !img) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.event-photo'), function (t) {
+      t.addEventListener('click', function () {
+        img.src = t.getAttribute('data-full');
+        img.alt = t.getAttribute('data-cap') || 'Cairo ICT photo';
+        if (!lb.open) lb.showModal();
+      });
+    });
+    if (closeBtn) closeBtn.addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+  })();
 })();
