@@ -245,6 +245,16 @@
       t.addEventListener('click', function () { open(0); });
     });
     if (prev) prev.addEventListener('click', function () { show(i - 1); });
+    /* swipe / drag to change photo */
+    var sx = null, sy = null;
+    lb.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+    lb.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null; sy = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
+    });
+    lb.addEventListener('pointercancel', function () { sx = null; sy = null; });
     if (next) next.addEventListener('click', function () { show(i + 1); });
     if (closeBtn) closeBtn.addEventListener('click', function () { if (lb.open) lb.close(); });
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
