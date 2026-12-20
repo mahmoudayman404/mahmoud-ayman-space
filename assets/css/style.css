@@ -596,7 +596,7 @@ strong { color: var(--text); }
 .project h3 { font-size: 1.2rem; margin-bottom: .5rem; }
 .proj-teaser { font-size: .92rem; }
 .proj-body { padding-top: 1rem; margin-top: 1rem; border-top: 1px dashed var(--line); animation: fadeIn .4s var(--ease); }
-.proj-body p { font-size: .9rem; }
+.proj-body p { font-size: .93rem; color: var(--text); opacity: .92; line-height: 1.7; }
 .proj-note { font-size: .8rem !important; color: var(--muted); margin-top: .6rem; font-style: italic; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .proj-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
@@ -617,7 +617,8 @@ strong { color: var(--text); }
 }
 .proj-toggle span { display: inline-block; font-size: 1rem; line-height: 1; transition: transform .3s var(--ease); }
 .proj-toggle:hover { border-color: var(--blue); color: var(--blue); }
-.proj-toggle[aria-expanded="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.proj-toggle[aria-expanded="true"] { background: transparent; border-color: var(--line); color: var(--muted); box-shadow: none; }
+.proj-toggle[aria-expanded="true"]:hover { color: var(--blue); border-color: var(--blue); }
 .proj-toggle[aria-expanded="true"] span { transform: rotate(45deg); }
 
 /* ---------- contact ---------- */
@@ -833,3 +834,39 @@ body.lb-open { overflow: hidden; }
 .project h3 { letter-spacing: -.02em; }
 .contact-card { border-radius: 34px; }
 .btn { letter-spacing: .01em; }
+
+/* =========================================================
+   Buttons, chips and the trimmed layout
+   ========================================================= */
+
+.icon-download { -webkit-mask-image: url(../img/icons/download.svg); mask-image: url(../img/icons/download.svg); }
+.icon-play { -webkit-mask-image: url(../img/icons/play.svg); mask-image: url(../img/icons/play.svg); }
+.icon-image { -webkit-mask-image: url(../img/icons/image.svg); mask-image: url(../img/icons/image.svg); }
+.icon-external { -webkit-mask-image: url(../img/icons/external.svg); mask-image: url(../img/icons/external.svg); }
+.icon-globe { -webkit-mask-image: url(../img/icons/globe.svg); mask-image: url(../img/icons/globe.svg); }
+
+.btn-lg { padding: 1.05rem 1.75rem; font-size: 1rem; border-radius: 16px; }
+.btn-lg .icon { width: 20px; height: 20px; }
+.btn-solid { background: var(--navy); color: #fff; border-color: transparent; box-shadow: 0 16px 32px -18px rgba(10, 22, 51, .95); }
+.btn-solid:hover { background: var(--blue); transform: translateY(-2px); box-shadow: 0 20px 38px -16px rgba(29, 91, 255, .85); }
+[data-theme="dark"] .btn-solid { background: var(--cyan); color: #04101f; }
+[data-theme="dark"] .btn-solid:hover { background: #7cf0ff; }
+
+.hero-cta { gap: .7rem; }
+.proj-links { margin-top: 1.1rem; }
+.proj-links .btn { width: auto; }
+
+.skills-sec { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%); }
+.chip-cloud { display: flex; flex-wrap: wrap; gap: .7rem; max-width: 60rem; }
+.chip-cloud li {
+  padding: .62rem 1.1rem; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line);
+  font-family: var(--font-display); font-size: .92rem; font-weight: 600; color: var(--text);
+  box-shadow: var(--shadow);
+  transition: transform .28s var(--ease), border-color .25s, color .25s, box-shadow .28s;
+}
+.chip-cloud li:hover { transform: translateY(-4px); border-color: var(--blue); color: var(--blue); box-shadow: var(--shadow-lg); }
+.chip-cloud li:nth-child(3n+2) { color: var(--purple); }
+.chip-cloud li:nth-child(3n+3) { color: var(--pink); }
+
+.social-card[data-brand="portfolio"]:hover .social-icon { background: var(--purple); border-color: transparent; color: #fff; transform: rotate(-6deg); }
