@@ -1199,7 +1199,7 @@ body.lb-open { overflow: hidden; }
   box-shadow: 0 26px 50px -26px rgba(10, 22, 51, .45), 0 0 0 1px var(--line);
 }
 .photo-frame::after { border-radius: 50%; }
-.photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
 .photo-glow { inset: 12% 8% 18%; opacity: .34; }
 .photo-tag { position: static; left: auto; bottom: auto; translate: none; }
 .hero-photo .float-chip { z-index: 2; }
