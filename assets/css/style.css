@@ -1373,9 +1373,8 @@ body.lb-open { overflow: hidden; }
   gap: 2.2rem 1.6rem; margin-bottom: 3rem;
 }
 .track-block {
-  display: grid; place-items: center; padding: 1rem 0 .4rem;
-  border: 1px solid var(--line); border-radius: 26px; background: var(--surface);
-  box-shadow: var(--shadow);
+  display: grid; place-items: center; padding: .6rem 0 .2rem;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
 }
 .track-orbit { position: relative; width: 300px; height: 300px; }
 .track-core {
@@ -1385,13 +1384,26 @@ body.lb-open { overflow: hidden; }
   background: linear-gradient(140deg, rgba(29, 91, 255, .14), rgba(0, 194, 221, .12));
   border: 1px solid rgba(29, 91, 255, .28);
   font-family: var(--font-display); font-size: .95rem; font-weight: 700; line-height: 1.2;
-  color: var(--text); box-shadow: 0 18px 34px -24px rgba(10, 22, 51, .6);
+  color: var(--text);
 }
-.track-tools { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.track-tools {
+  list-style: none; margin: 0; padding: 0; position: absolute; inset: 0;
+  animation: tt-orbit var(--orbit-dur, 44s) linear infinite;
+}
 .track-tools li {
   position: absolute; left: 50%; top: 50%; width: 74px; text-align: center;
-  display: grid; justify-items: center; gap: .25rem;
   transform: translate(-50%, -50%) rotate(var(--a)) translate(118px) rotate(calc(-1 * var(--a)));
+}
+.tt-in {
+  display: grid; justify-items: center; gap: .25rem;
+  animation: tt-counter var(--orbit-dur, 44s) linear infinite;
+}
+@keyframes tt-orbit { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes tt-counter { from { rotate: 0deg; } to { rotate: -360deg; } }
+.track-block:hover .track-tools, .track-block:hover .tt-in,
+.track-block:focus-within .track-tools, .track-block:focus-within .tt-in { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .track-tools, .tt-in { animation: none; }
 }
 .tt-logo {
   width: 42px; height: 42px; border-radius: 50%; display: block;
