@@ -1143,3 +1143,6 @@ body.lb-open { overflow: hidden; }
 @media (max-width: 420px) {
   .float-chip { width: 62px; height: 62px; font-size: .52rem; }
 }
+
+/* dialogs: keep the modal centred in the viewport (the reset zeroes dialog margins) */
+.proj-modal { margin: auto; }
