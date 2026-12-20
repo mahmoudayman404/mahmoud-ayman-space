@@ -48,6 +48,7 @@
       tag: 'Web',
       kind: 'site',
       href: 'https://mahmoudayman404.github.io/paris-gaming-cafe/',
+      cover: 'assets/img/projects/paris.jpg',
       teaser: 'A live Arabic website for a gaming cafe.',
       lead: 'Arabic website for a gaming cafe: PlayStation, billiard and ping-pong rooms on a live timer, orders during the session, invoices and an admin dashboard.',
       tech: ['HTML5', 'CSS3', 'JavaScript', 'RTL Arabic']
@@ -58,6 +59,7 @@
       tag: 'EdTech',
       kind: 'site',
       href: 'https://mahmoud-ayman-ai.pages.dev/',
+      cover: 'assets/img/projects/platform.jpg',
       teaser: 'A learning platform for my school curriculum.',
       lead: 'Learning platform for my school\u2019s second-year AI in Data Engineering course: learning paths, question bank, quizzes and unit exams, a curriculum-locked assistant, and an admin area for uploading questions.',
       tech: ['HTML5', 'CSS3', 'JavaScript', 'Cloudflare Pages']
@@ -74,6 +76,7 @@
         ['Approach', 'A turtle-shaped unit carries a camera, runs a YOLOv11 model on what it sees, and reports the plastic-to-water ratio it measures.'],
         ['Result', 'A working prototype: the model detects the plastic, the device reacts by switching on UV treatment, and the demo below shows it running.']
       ],
+      cover: 'assets/video/turtle-poster.jpg',
       video: 'assets/video/turtle-demo.mp4',
       poster: 'assets/video/turtle-poster.jpg',
       tech: ['Python', 'YOLOv11', 'OpenCV', 'Computer Vision', 'Hardware']
@@ -90,12 +93,14 @@
         ['Approach', 'An n8n workflow listens to the Telegram bot, passes the message to an AI agent on Groq with the store knowledge in context, then routes the answer back to the customer.'],
         ['Result', 'A working workflow that answers customers on its own and hands the booking and cancellation cases to the right path.']
       ],
+      cover: 'assets/img/projects/bot.jpg',
       image: 'assets/img/certs/workflow.jpg',
       imageAlt: 'n8n workflow for the Game Over support bot',
       tech: ['n8n', 'Groq API', 'Telegram Bot API', 'AI Automation']
     },
     {
       id: 'atm',
+      label: 'ATM',
       title: 'ATM System',
       tag: 'Python',
       kind: 'story',
@@ -110,6 +115,7 @@
     },
     {
       id: 'task',
+      label: 'TASKS',
       title: 'Task Manager',
       tag: 'Python',
       kind: 'story',
@@ -142,8 +148,10 @@
     b.className = 'folder reveal';
     b.setAttribute('data-kind', p.kind);
     b.setAttribute('data-project', p.id);
-    b.innerHTML =
-      '<span class="folder-shape" aria-hidden="true"><span class="folder-tab"></span><span class="folder-face"></span></span>' +
+    var cover = p.cover
+      ? '<span class="folder-cover"><img src="' + esc(p.cover) + '" alt="" loading="lazy" decoding="async"></span>'
+      : '<span class="folder-cover folder-cover--plain" aria-hidden="true"><span>' + esc(p.label || p.tag) + '</span></span>';
+    b.innerHTML = cover +
       '<span class="folder-body"><b>' + esc(p.title) + '</b><small>' + esc(p.teaser) + '</small></span>' +
       '<span class="folder-kind">' + KIND_LABEL[p.kind] + '</span>';
     return b;
@@ -204,20 +212,46 @@
       if (e.key === 'Escape' && modal.open) closeModal();
     });
   }
-  /* ---------- event photos lightbox ---------- */
+  /* ---------- event photo gallery ---------- */
   (function () {
+    var PHOTOS = [
+      { src: 'assets/img/events/cairo-ict-01.jpg', cap: 'Mahmoud Ayman at Cairo ICT in front of the intel and Microsoft wall' },
+      { src: 'assets/img/events/cairo-ict-02.jpg', cap: 'With an exhibitor at the Beijing E-Town booth at Cairo ICT' },
+      { src: 'assets/img/events/cairo-ict-03.jpg', cap: 'With an exhibitor at the Cogent Technologies booth at Cairo ICT' },
+      { src: 'assets/img/events/cairo-ict-04.jpg', cap: 'In front of the cloud and energy display at Cairo ICT' }
+    ];
     var lb = document.getElementById('event-lightbox');
     var img = document.getElementById('event-lightbox-img');
+    var cap = document.getElementById('event-lightbox-cap');
+    var cnt = document.getElementById('event-lightbox-count');
     var closeBtn = document.getElementById('event-lightbox-close');
+    var prev = document.getElementById('event-prev');
+    var next = document.getElementById('event-next');
     if (!lb || !img) return;
-    Array.prototype.forEach.call(document.querySelectorAll('.event-photo'), function (t) {
-      t.addEventListener('click', function () {
-        img.src = t.getAttribute('data-full');
-        img.alt = t.getAttribute('data-cap') || 'Cairo ICT photo';
-        if (!lb.open) lb.showModal();
-      });
+    var i = 0;
+
+    function show(n) {
+      i = (n + PHOTOS.length) % PHOTOS.length;
+      img.src = PHOTOS[i].src;
+      img.alt = PHOTOS[i].cap;
+      if (cap) cap.textContent = PHOTOS[i].cap;
+      if (cnt) cnt.textContent = (i + 1) + ' / ' + PHOTOS.length;
+    }
+    function open(n) {
+      show(n || 0);
+      if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gallery-open]'), function (t) {
+      t.addEventListener('click', function () { open(0); });
     });
-    if (closeBtn) closeBtn.addEventListener('click', function () { lb.close(); });
+    if (prev) prev.addEventListener('click', function () { show(i - 1); });
+    if (next) next.addEventListener('click', function () { show(i + 1); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { if (lb.open) lb.close(); });
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.open) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+    });
   })();
 })();

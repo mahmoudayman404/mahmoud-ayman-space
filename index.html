@@ -87,15 +87,18 @@
       <h1>Mahmoud <span class="grad-text">Ayman</span></h1>
       <p class="headline">Building Intelligent Solutions.<br><span class="grad-text-2">Turning Ideas Into Reality.</span></p>
       <p class="intro">I build working AI: computer vision models, automation workflows, and web products that solve a real problem instead of sitting in a folder.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="assets/cv/Mahmoud_Ayman_CV.pdf" target="_blank" rel="noopener">
-          <span class="icon icon-doc" aria-hidden="true"></span>Open CV
+      <div class="social-circles hero-circles">
+        <a class="social-circle" href="assets/cv/Mahmoud_Ayman_CV.pdf" target="_blank" rel="noopener" data-brand="cv" aria-label="Open the CV in a new tab">
+          <span class="sc-icon"><span class="icon icon-doc"></span></span>
+          <span class="sc-name">Open CV</span>
         </a>
-        <a class="btn btn-solid btn-lg" href="assets/cv/Mahmoud_Ayman_CV.pdf" download="Mahmoud_Ayman_CV.pdf">
-          <span class="icon icon-download" aria-hidden="true"></span>Download CV
+        <a class="social-circle" href="assets/cv/Mahmoud_Ayman_CV.pdf" download="Mahmoud_Ayman_CV.pdf" data-brand="download" aria-label="Download the CV as a PDF">
+          <span class="sc-icon"><span class="icon icon-download"></span></span>
+          <span class="sc-name">Download CV</span>
         </a>
-        <a class="btn btn-ghost btn-lg" href="https://mahmoudayman404.github.io/protofolio/" target="_blank" rel="noopener">
-          <span class="icon icon-external" aria-hidden="true"></span>Portfolio
+        <a class="social-circle" href="https://mahmoudayman404.github.io/protofolio/" target="_blank" rel="noopener" data-brand="portfolio" aria-label="Portfolio — the longer version of this page">
+          <span class="sc-icon"><span class="icon icon-globe"></span></span>
+          <span class="sc-name">Portfolio</span>
         </a>
       </div>
       <ul class="social-row" aria-label="Social profiles">
@@ -114,8 +117,8 @@
           <source srcset="assets/img/profile.webp" type="image/webp">
           <img src="assets/img/profile.jpg" width="880" height="1100" alt="Portrait of Mahmoud Ayman" fetchpriority="high">
         </picture>
-        <figcaption class="photo-tag"><span class="pulse"></span>AI Engineering and Automation</figcaption>
       </figure>
+      <p class="photo-tag"><span class="pulse"></span>AI Engineering and Automation</p>
       <span class="float-chip chip-1">Computer Vision</span>
       <span class="float-chip chip-2">AI Automation</span>
       <span class="float-chip chip-3">Gen AI</span>
@@ -190,27 +193,27 @@
       <p class="lede">Six programs completed so far. Pick a folder to open the certificates inside it.</p>
     </header>
 
-    <div class="folder-grid">
-      <button class="folder reveal" type="button" data-folder="ai" aria-expanded="false" aria-controls="folder-ai">
-        <span class="folder-shape" aria-hidden="true"><span class="folder-tab"></span><span class="folder-face"></span></span>
-        <span class="folder-body"><b>AI</b><small>3 certificates</small></span>
-        <span class="folder-open" aria-hidden="true">Open</span>
+    <div class="folder-grid folder-grid--covers">
+      <button class="folder folder--cover reveal" type="button" data-folder="ai" aria-expanded="false" aria-controls="folder-ai">
+        <span class="folder-cover"><img src="assets/img/certs/hcia-ai-v4-thumb.jpg" alt="HCIA-AI certificate from Huawei ICT Academy" loading="lazy" decoding="async"></span>
+        <span class="folder-body"><b>AI &amp; Machine Learning</b><small>3 certificates</small></span>
+        <span class="folder-note">Huawei · Python</span>
       </button>
-      <button class="folder reveal" type="button" data-folder="mkt" aria-expanded="false" aria-controls="folder-mkt">
-        <span class="folder-shape" aria-hidden="true"><span class="folder-tab"></span><span class="folder-face"></span></span>
+      <button class="folder folder--cover reveal" type="button" data-folder="mkt" aria-expanded="false" aria-controls="folder-mkt">
+        <span class="folder-cover"><img src="assets/img/certs/marketing-ma3aref-thumb.jpg" alt="Marketing and advertising writing certificate" loading="lazy" decoding="async"></span>
         <span class="folder-body"><b>Marketing</b><small>2 certificates</small></span>
-        <span class="folder-open" aria-hidden="true">Open</span>
+        <span class="folder-note">M3aarf · ATS News</span>
       </button>
-      <button class="folder reveal" type="button" data-folder="comp" aria-expanded="false" aria-controls="folder-comp">
-        <span class="folder-shape" aria-hidden="true"><span class="folder-tab"></span><span class="folder-face"></span></span>
-        <span class="folder-body"><b>Competitions</b><small>1 certificate</small></span>
-        <span class="folder-open" aria-hidden="true">Open</span>
+      <button class="folder folder--cover reveal" type="button" data-folder="comp" aria-expanded="false" aria-controls="folder-comp">
+        <span class="folder-cover"><img src="assets/img/certs/mint-squad-thumb.jpg" alt="MINT Squad certificate" loading="lazy" decoding="async"></span>
+        <span class="folder-body"><b>Competitions &amp; Programs</b><small>1 certificate</small></span>
+        <span class="folder-note">MINT Squad · OBM</span>
       </button>
-      <button class="folder reveal" type="button" data-folder="ev" aria-expanded="false" aria-controls="folder-ev">
-        <span class="folder-shape" aria-hidden="true"><span class="folder-tab"></span><span class="folder-face"></span></span>
-        <span class="folder-body"><b>Events</b><small>0 certificates</small></span>
-        <span class="folder-open" aria-hidden="true">Open</span>
-      </button>
+      <a class="folder folder--cover reveal" href="#events">
+        <span class="folder-cover"><img src="assets/img/events/cairo-ict-01.jpg" alt="Mahmoud Ayman at Cairo ICT" loading="lazy" decoding="async"></span>
+        <span class="folder-body"><b>Events</b><small>Cairo ICT · 4 photos</small></span>
+        <span class="folder-note">Photos, not certificates</span>
+      </a>
     </div>
 
     <div class="folder-panel" id="folder-ai" hidden>
@@ -333,61 +336,21 @@
       <h2>Where I <span class="grad-text">show up</span></h2>
       <p class="lede">Exhibitions and events I have been to.</p>
     </header>
-    <div class="event-grid">
-      <article class="event-card reveal">
-        <div class="event-media">
-          <picture>
-            <source type="image/webp" srcset="assets/img/events/cairo-ict-01.webp">
-            <img src="assets/img/events/cairo-ict-01.jpg" alt="Mahmoud Ayman at Cairo ICT in front of the intel and Microsoft wall" width="900" height="1200" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <div class="event-body">
-          <span class="event-tag">Exhibition</span>
-          <h3>Cairo ICT</h3>
-          <p class="event-note">Photos from the exhibition floor. Date to follow.</p>
-        </div>
-      </article>
-    </div>
-    <div class="folder-grid event-folder-grid">
-      <button class="folder" type="button" id="event-folder-ict" data-folder="ev" aria-expanded="false" aria-controls="event-panel-ict">
-        <span class="folder-open" aria-hidden="true">Open</span>
-        <span class="folder-shape" aria-hidden="true"><span class="folder-tab"></span><span class="folder-face"></span></span>
-        <span class="folder-body"><b>Cairo ICT — Photos</b><small>4 photos</small></span>
+    <article class="event-card reveal" id="event-ict">
+      <button class="event-cover" type="button" data-gallery-open aria-label="Open the Cairo ICT photos">
+        <picture>
+          <source type="image/webp" srcset="assets/img/events/cairo-ict-01.webp">
+          <img src="assets/img/events/cairo-ict-01.jpg" alt="Mahmoud Ayman at Cairo ICT in front of the intel and Microsoft wall" width="900" height="1200" loading="lazy" decoding="async">
+        </picture>
+        <span class="event-count">4 photos</span>
       </button>
-    </div>
-    <div class="folder-panel" id="event-panel-ict" hidden>
-      <div class="folder-panel-head">
+      <div class="event-body">
+        <span class="event-tag">Exhibition</span>
         <h3>Cairo ICT</h3>
-        <p>Photos from the exhibition floor.</p>
-        <button class="folder-close" type="button" id="event-panel-close" data-close-folder>Close</button>
+        <p class="event-note">The exhibition floor at Cairo ICT: the intel and Microsoft wall, the Beijing E-Town and Cogent Technologies booths, and the cloud and energy displays. Date to follow.</p>
+        <button class="btn btn-solid event-open-btn" type="button" data-gallery-open>View the 4 photos <span aria-hidden="true">&#8594;</span></button>
       </div>
-      <div class="event-photos">
-        <button class="event-photo" type="button" data-full="assets/img/events/cairo-ict-01.jpg" data-cap="Mahmoud Ayman at Cairo ICT in front of the intel and Microsoft wall">
-          <picture>
-            <source type="image/webp" srcset="assets/img/events/cairo-ict-01.webp">
-            <img src="assets/img/events/cairo-ict-01.jpg" alt="Mahmoud Ayman at Cairo ICT in front of the intel and Microsoft wall" width="900" height="1200" loading="lazy" decoding="async">
-          </picture>
-        </button>
-        <button class="event-photo" type="button" data-full="assets/img/events/cairo-ict-02.jpg" data-cap="Mahmoud Ayman with an exhibitor at the Beijing E-Town booth at Cairo ICT">
-          <picture>
-            <source type="image/webp" srcset="assets/img/events/cairo-ict-02.webp">
-            <img src="assets/img/events/cairo-ict-02.jpg" alt="Mahmoud Ayman with an exhibitor at the Beijing E-Town booth at Cairo ICT" width="900" height="1200" loading="lazy" decoding="async">
-          </picture>
-        </button>
-        <button class="event-photo" type="button" data-full="assets/img/events/cairo-ict-03.jpg" data-cap="Mahmoud Ayman with an exhibitor at the Cogent Technologies booth at Cairo ICT">
-          <picture>
-            <source type="image/webp" srcset="assets/img/events/cairo-ict-03.webp">
-            <img src="assets/img/events/cairo-ict-03.jpg" alt="Mahmoud Ayman with an exhibitor at the Cogent Technologies booth at Cairo ICT" width="900" height="1200" loading="lazy" decoding="async">
-          </picture>
-        </button>
-        <button class="event-photo" type="button" data-full="assets/img/events/cairo-ict-04.jpg" data-cap="Mahmoud Ayman in front of the cloud and energy display at Cairo ICT">
-          <picture>
-            <source type="image/webp" srcset="assets/img/events/cairo-ict-04.webp">
-            <img src="assets/img/events/cairo-ict-04.jpg" alt="Mahmoud Ayman in front of the cloud and energy display at Cairo ICT" width="885" height="1180" loading="lazy" decoding="async">
-          </picture>
-        </button>
-      </div>
-    </div>
+    </article>
   </div>
 </section>
 
@@ -472,7 +435,11 @@
 <dialog class="proj-modal ev-lightbox" id="event-lightbox" aria-label="Cairo ICT photo">
   <div class="proj-modal-inner">
     <button class="proj-modal-close" type="button" id="event-lightbox-close" aria-label="Close photo">×</button>
+    <button class="ev-nav ev-prev" type="button" id="event-prev" aria-label="Previous photo">&#8592;</button>
     <img id="event-lightbox-img" src="" alt="">
+    <button class="ev-nav ev-next" type="button" id="event-next" aria-label="Next photo">&#8594;</button>
+    <p class="ev-cap" id="event-lightbox-cap"></p>
+    <p class="ev-count" id="event-lightbox-count"></p>
   </div>
 </dialog>
 <script src="assets/js/folders.js" defer></script>
