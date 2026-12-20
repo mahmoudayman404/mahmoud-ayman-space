@@ -335,7 +335,11 @@ strong { color: var(--text); }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
 /* ---------- social section ---------- */
-.social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.social-card { padding: 1.35rem 1.4rem; }
+.social-icon { width: 52px; height: 52px; border-radius: 16px; }
+.social-meta strong { font-size: 1.06rem; }
+.social-meta small { font-size: .86rem; }
 .social-card {
   position: relative; display: flex; align-items: center; gap: 1rem;
   padding: 1.15rem 1.2rem; border-radius: var(--radius);
